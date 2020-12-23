@@ -29,7 +29,7 @@ ip link set enp1s0f0 up
 ```
 
 2. Enter to the petitboot menu and press n
-3. Copy the next url's into their designated spots
+3. Copy the next urls and boot args into their designated spots
 
 ```
 
@@ -45,7 +45,7 @@ boot arguments - inst.repo=http://10.30.4.1:8000/ inst.text ipv6.disable=1 ifnam
 
 4. Now chose the user item in the main petitboot menu
 
-5. Let the node reboot itself and there you go.
+5. Let the node reboot itself and you will get to the installation program.
 
 6. after some loading, you will get to a textual installation menu, on which you will have to complete some of the initial installation arguments and options like:
 * username and password
