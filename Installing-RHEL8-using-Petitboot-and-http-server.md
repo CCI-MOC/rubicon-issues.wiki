@@ -39,6 +39,8 @@ boot arguments - inst.repo=http://10.30.4.1:8000/ inst.text ipv6.disable=1 ifnam
 
 ```
 
+> :warning: note that the boot arguments in the picture do not match the ones above, just ignore it
+
 ![petitboot-arguments](https://user-images.githubusercontent.com/74144741/102908021-881bf100-447f-11eb-9766-5220cab1182f.png)
 
 4. Now chose the user item in the main petitboot menu
