@@ -48,3 +48,21 @@ Log in with root and SecretPassword
 ![login](http://www.damagehead.com/images/20150428131223-webmin-login.gif)
 
 Now you can configure a new DNS zone!
+
+# Note
+despite the link for the original tutorial being great I faced some issues creating a new zone. the problem was adding `ns.example.com` as the Master server when creating the new master zone, of course I changed it to my domain but it only worked when I changed it to one of the other default master zones like localhost.
+I used 
+```
+docker exec -it bind bash
+```
+to enter the container and then
+```
+named-checkconf -zj
+```
+to check if the new zone was added successfully.
+
+you should also check the logs with 
+
+```
+docker logs bind
+```
