@@ -9,36 +9,34 @@ In this doc I will be showing how to set up a simple docker container to enable 
 
 ### assumptions
 1. you are working on rhel or centos using root
-2. you have docker (or podman) installed 
+2. you have podman installed 
 
 ## Installation 
 
 For the BIND to preserve its state across container shutdown and startup you should mount a volume at /data.
-SELinux users should update the security context of the host mountpoint so that it plays nicely with Docker:
+SELinux users should update the security context of the host mountpoint so that it plays nicely with Podman:
 
 ```bash
 mkdir -p /srv/docker/bind
 chcon -Rt svirt_sandbox_file_t /srv/docker/bind
 ```
 
-Or just disable SELinux all together (haven't tried it myself but I guess it should work)
-
 Now just use this command with the modifications you need for your system:
 
 ```bash
-docker run -d --name=bind --dns=127.0.0.1 \
+podman run -d --name=bind --dns=127.0.0.1 \
   --publish=10.30.4.1:53:53/udp --publish=129.10.5.144:10000:10000 \
   --volume=/srv/docker/bind:/data \
   --env='ROOT_PASSWORD=SecretPassword' \
   sameersbn/bind:latest
 ```
 
-_note that you cloud pull the image first with docker pull <image> but I don't think it is necessary_
+_note that you cloud pull the image first with podman pull <image> but I don't think it is necessary_
 
 The "--publish" flag that appears twice is for the web interface on port 10000 and for the DNS service on port 53,
 That is why I used two different IP's for them. You can also just leave it black without specifying an IP to make it accessible through all interfaces.
 
-Now running docker ps should show us the running container with the name bind.
+Now running podman ps should show us the running container with the name bind.
 
 ## Accessing the web console 
 
@@ -53,7 +51,7 @@ Now you can configure a new DNS zone!
 despite the link for the original tutorial being great I faced some issues creating a new zone. the problem was adding `ns.example.com` as the Master server when creating the new master zone, of course I changed it to my domain but it only worked when I changed it to one of the other default master zones like localhost.
 I used 
 ```
-docker exec -it bind bash
+podman exec -it bind bash
 ```
 to enter the container and then
 ```
@@ -64,5 +62,5 @@ to check if the new zone was added successfully.
 you should also check the logs with 
 
 ```
-docker logs bind
+podman logs bind
 ```
