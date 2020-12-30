@@ -9,7 +9,7 @@ In this doc I will be showing how to set up a simple docker container to enable 
 
 ### assumptions
 1. you are working on rhel or centos using root
-2. you have podman installed 
+2. you have podman installed - you can still use docker but that's just an alias to podman in RHEL see [this link](https://podman.io/whatis.html#:~:text=Podman%20is%20a%20daemonless%20container,cli%2C%20alias%20docker%3Dpodman) for explanation 
 
 ## Installation 
 
