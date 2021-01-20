@@ -67,7 +67,9 @@ Create a file in the installation directory called anaconda-ks.cfg and- paste th
 > :warning: Note that the installation directory is not the rhel_files directory
 
 `#version=RHEL8`
+
 `# Use text mode install`
+
 `text`
 `repo — name=”AppStream” — baseurl=http://10.30.5.1:8000/rhel_files/AppStream`
 `%packages`
