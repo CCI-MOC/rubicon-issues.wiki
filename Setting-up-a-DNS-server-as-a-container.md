@@ -1,5 +1,5 @@
 ## About
-We though about using a VMs to easily work through different scenarios without destroying the server over and over again.
+We thought about using a VMs to easily work through different scenarios without destroying the server over and over again.
 So I thought what could be a more proper solution for us then using containers instead. 
 In this doc I will be showing how to set up a simple docker container to enable a DNS service.
 
