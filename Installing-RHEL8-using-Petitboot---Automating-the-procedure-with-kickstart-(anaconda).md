@@ -66,44 +66,57 @@ Create a file in the installation directory called anaconda-ks.cfg and- paste th
 
 > :warning: Note that the installation directory is not the rhel_files directory
 
-`#version=RHEL8`
+```
+#version=RHEL8
+# Use text mode install
+text
 
-`# Use text mode install`
+repo — name=”AppStream” — 
+baseurl=http://10.30.5.1:8000/rhel_files/AppStream
 
-`text`
-`repo — name=”AppStream” — baseurl=http://10.30.5.1:8000/rhel_files/AppStream`
-`%packages`
-`@^graphical-server-environment`
-`kexec-tools`
-`%end`
-`# System language`
-`lang en_US.UTF-8`
-`# Network information`
-`network — hostname=bu-21–7`
-`# Use network installation`
-`url — url=”http://10.30.5.1:8000/rhel_files"`
-`# Run the Setup Agent on first boot`
-`firstboot — enable`
-`# Do not configure the X Window System`
-`skipx`
-`ignoredisk — only-use=sda`
-`# System bootloader configuration`
-`bootloader — append=”crashkernel=auto” — location=mbr — boot-drive=sda`
-`# Partition clearing information`
-`clearpart — all — initlabel — drives=sda`
-`part / — fstype ext4 — size=12000`
-`part prepboot — fstype “PPC PReP Boot” — size=10`
-`# System timezone`
-`timezone America/New_York — isUtc`
-`# Root password`
-`rootpw — iscrypted “put your root password here”`
-`%addon com_redhat_kdump — enable — reserve-mb=’auto’`
-`%end`
-`%anaconda`
-`pwpolicy root — minlen=6 — minquality=1 — notstrict — nochanges — notempty`
-`pwpolicy user — minlen=6 — minquality=1 — notstrict — nochanges — emptyok`
-`pwpolicy luks — minlen=6 — minquality=1 — notstrict — nochanges — notempty`
-`%end`
+%packages
+@^graphical-server-environment
+kexec-tools
+
+%end
+
+# System language
+lang en_US.UTF-8
+
+# Network information
+network — hostname=bu-21–7
+
+# Use network installation
+url — url=”http://10.30.5.1:8000/rhel_files"
+
+# Run the Setup Agent on first boot
+firstboot — enable
+# Do not configure the X Window System
+skipx
+
+ignoredisk — only-use=sda
+# System bootloader configuration
+bootloader — append=”crashkernel=auto” — location=mbr — boot-drive=sda
+# Partition clearing information
+clearpart — all — initlabel — drives=sda
+part / — fstype ext4 — size=12000
+part prepboot — fstype “PPC PReP Boot” — size=10
+# System timezone
+timezone America/New_York — isUtc
+
+# Root password
+rootpw — iscrypted “put your root password here”
+
+%addon com_redhat_kdump — enable — reserve-mb=’auto’
+
+%end
+
+%anaconda
+pwpolicy root — minlen=6 — minquality=1 — notstrict — nochanges — notempty
+pwpolicy user — minlen=6 — minquality=1 — notstrict — nochanges — emptyok
+pwpolicy luks — minlen=6 — minquality=1 — notstrict — nochanges — notempty
+%end
+```
 
 Adjust the configurations to meet with your systems configuration. After everything is set run 1.2 but this time from the installation directory.
 
