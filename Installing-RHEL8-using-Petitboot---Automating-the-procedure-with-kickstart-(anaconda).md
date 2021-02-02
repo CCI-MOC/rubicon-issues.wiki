@@ -13,15 +13,15 @@ mount -o loop installation_directory/rhel-8.3-ppc64le-dvd.iso /installation_dire
 ![mounted-files](https://user-images.githubusercontent.com/74144741/102907055-2909ac80-447e-11eb-8fc2-7b5206ec7869.png)
 
 
-1.2 Enter the directory and run the next command to start an http server on with the content of the directory
+1.2 Enter the directory and run the next command to start an HTTP server with the content of the directory
 
 ```bash
-python3 -m http.server --b 10.30.4.1
+python3 -m HTTP.server --b 10.30.4.1
 ```
 
-### On the SOL console (indise the BMC System Management interface)
+### On the SOL console (inside the BMC System Management interface)
 
-Run the following command to asign private ip address to the node
+Run the following command to assign a private IP address to the node
 
 ```bash
 ip addr add 10.30.4.20/24 dev enp1s0f0
@@ -29,7 +29,7 @@ ip link set enp1s0f0 up
 ```
 
 2.1 Enter to the petitboot menu and press n
-2.2 Copy the next urls and boot args into their designated spots
+2.2 Copy the next URLs and boot args into their designated spots
 
 ```
 
@@ -43,21 +43,21 @@ boot arguments - inst.repo=http://10.30.4.1:8000/ inst.text ipv6.disable=1 ifnam
 
 ![petitboot-arguments](https://user-images.githubusercontent.com/74144741/102908021-881bf100-447f-11eb-9766-5220cab1182f.png)
 
-2.3 Now chose the user item in the main petitboot menu
+2.3 Now chose the user-item in the main petitboot menu
 
 2.4 Let the node reboot itself and you will get to the installation program.
 
 2.5 after some loading, you will get to a textual installation menu, on which you will have to complete some of the initial installation arguments and options like:
-* username and password
+* Username and password
 * installation storage device 
 * language
 * etc
 
 ![text-install-menu](https://access.redhat.com/webassets/avalon/d/Red_Hat_Enterprise_Linux-7-Installation_Guide-en-US/images/8a52c08b5ebaa30a2e5fd55445270aa9/preinstall_hub_txt.png)
 
-you can read about it [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-installation-text-mode-s390) (although its for RHEL7)
+you can read about it [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/installation_guide/sect-installation-text-mode-s390) (although it's for RHEL7)
 
-2.6 after the installation is completed, the system will reboot and again will give us the option to load the petitboot. although not needed, in this stage we can see in the petitboot menu that the installation was successful because it will show us the option of booting the new OS. when continuing to the boot itself, we will again face a text menu, just to accept the license agreement or something.. don't worry just do it and there you go! it should boot normaly.
+2.6 after the installation is completed, the system will reboot and again will give us the option to load the petitboot. although not needed, in this stage we can see in the petitboot menu that the installation was successful because it will show us the option of booting the new OS. when continuing to the boot itself, we will again face a text menu, just to accept the license agreement or something.. don't worry just do it, and there you go! it should boot normally.
 
 # Automated procedure with kickstart (anaconda):
 Do step 1.1 as mentioned above.
@@ -122,6 +122,6 @@ Adjust the configurations to meet with your systems configuration. After everyth
 
 Do step 2.1 as mentioned above.
 
-On step 2.2 adjust the directories paths (this time you are not running the http server from the rhel_files directory)
+On step 2.2 adjust the directories paths (this time you are not running the HTTP server from the rhel_files directory)
 
-Do step 2.3 as mentioned above, reboot the system and there you go the system will configure and install itself without your intervention.
+Do step 2.3 as mentioned above, reboot the system, and there you go the system will configure and install itself without your intervention.
