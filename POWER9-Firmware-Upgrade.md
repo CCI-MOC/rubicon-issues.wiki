@@ -1,5 +1,7 @@
 Go to https://www.ibm.com/support/fixcentral chose your MODEL and the newest firmware version available.
 
+***
+
 Enter your servers SERIAL NUMBER and download the server image & BMC update (both are .tar files).
 
 Open the BMC web interface and shut down the server.
@@ -23,5 +25,3 @@ Go again to Server Configuration > Firmware and this time upload the server imag
 Activate the image when it's uploaded and wait until it finishes and the server will turn on itself.
 
 That's it :)
-
-
